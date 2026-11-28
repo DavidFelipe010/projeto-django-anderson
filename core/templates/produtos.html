@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Produtos</title>
+</head>
+<body>
+    <h1>Cardápio</h1>
+
+{% for produto in produtos %}
+
+    <h2>{{ produto.nome }}</h2>
+    <p>Preço: R$ {{ produto.preco }}</p>
+    <p>Estoque: {{ produto.estoque }}</p>
+
+{% empty %}
+
+    <p>Nenhum produto cadastrado.</p>
+
+{% endfor %}
+</body>
+</html>
