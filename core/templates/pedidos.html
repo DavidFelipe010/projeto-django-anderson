@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}Meus pedidos | Meu Restaurante{% endblock %}
+{% block content %}
+<section class="pagina container">
+    <h1 class="titulo-pagina">Meus pedidos</h1>
+    <p class="subtitulo">Acompanhe os pedidos realizados na sua conta.</p>
+    {% for pedido in pedidos %}
+    <article class="pedido-card">
+        <div class="pedido-topo">
+            <h2>Pedido #{{ pedido.id }}</h2>
+            <span class="status">{{ pedido.status }}</span>
+        </div>
+        <p class="data-pedido">{{ pedido.data|date:"d/m/Y H:i" }}</p>
+        {% for item in pedido.itens.all %}
+        <div class="item-pedido">
+            <span>{{ item.quantidade }}x {{ item.produto.nome }}</span>
+            <strong>R$ {{ item.preco|floatformat:2 }}</strong>
+        </div>
+        {% endfor %}
+        <div class="total-pedido">Total: R$ {{ pedido.total|floatformat:2 }}</div>
+    </article>
+    {% empty %}
+    <div class="vazio-bloco">
+        <h2>Você ainda não fez pedidos</h2>
+        <p>Quando fizer seu primeiro pedido, ele aparecerá aqui.</p>
+        <a class="btn" href="{% url 'listar_produtos' %}">Conhecer o cardápio</a>
+    </div>
+    {% endfor %}
+</section>
+{% endblock %}

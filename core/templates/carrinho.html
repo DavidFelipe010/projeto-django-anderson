@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% block title %}Carrinho | Meu Restaurante{% endblock %}
+{% block content %}
+<section class="pagina container">
+    <h1 class="titulo-pagina">Meu carrinho</h1>
+    {% if itens %}
+    <div class="carrinho-lista">
+        {% for item in itens %}
+        <article class="linha-carrinho">
+            <div>
+                <h2>{{ item.produto.nome }}</h2>
+                <p>R$ {{ item.produto.preco|floatformat:2 }} cada</p>
+            </div>
+            <div class="controles">
+                <form method="post" action="{% url 'alterar_carrinho' item.produto.id %}">
+                    {% csrf_token %}<input type="hidden" name="acao" value="menos">
+                    <button class="btn-controle" type="submit">−</button>
+                </form>
+                <strong>{{ item.quantidade }}</strong>
+                <form method="post" action="{% url 'alterar_carrinho' item.produto.id %}">
+                    {% csrf_token %}<input type="hidden" name="acao" value="mais">
+                    <button class="btn-controle" type="submit">+</button>
+                </form>
+                <form method="post" action="{% url 'alterar_carrinho' item.produto.id %}">
+                    {% csrf_token %}<input type="hidden" name="acao" value="remover">
+                    <button class="btn-remover" type="submit">Remover</button>
+                </form>
+            </div>
+            <strong class="preco">R$ {{ item.subtotal|floatformat:2 }}</strong>
+        </article>
+        {% endfor %}
+    </div>
+    <div class="resumo">
+        <h2>Total: <span>R$ {{ total|floatformat:2 }}</span></h2>
+        {% if user.is_authenticated %}
+        <form method="post" action="{% url 'finalizar_pedido' %}">
+            {% csrf_token %}
+            <button class="btn btn-cheio" type="submit">Finalizar pedido</button>
+        </form>
+        {% else %}
+        <p>Entre na sua conta para finalizar o pedido.</p>
+        <a class="btn" href="{% url 'login' %}">Fazer login</a>
+        {% endif %}
+    </div>
+    {% else %}
+    <div class="vazio-bloco">
+        <div class="produto-icone">🛒</div>
+        <h2>Seu carrinho está vazio</h2>
+        <p>Explore nosso cardápio e escolha algo gostoso!</p>
+        <a class="btn" href="{% url 'listar_produtos' %}">Ver cardápio</a>
+    </div>
+    {% endif %}
+</section>
+{% endblock %}

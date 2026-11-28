@@ -1,30 +1,50 @@
-"""
-URL configuration for pedidos project.
-
-The `urlpatterns` list routes URLs to views. For more information please see:
-    https://docs.djangoproject.com/en/6.1/topics/http/urls/
-Examples:
-Function views
-    1. Add an import:  from my_app import views
-    2. Add a URL to urlpatterns:  path('', views.home, name='home')
-Class-based views
-    1. Add an import:  from other_app.views import Home
-    2. Add a URL to urlpatterns:  path('', Home.as_view(), name='home')
-Including another URLconf
-    1. Import the include() function: from django.urls import include, path
-    2. Add a URL to urlpatterns:  path('blog/', include('blog.urls'))
-"""
 from django.contrib import admin
 from django.urls import path
 from django.conf import settings
 from django.conf.urls.static import static
+
 from core import views
 
+
 urlpatterns = [
-    path('admin/', admin.site.urls),
-    path('', views.home, name='home'),
-    path('produtos/', views.listar_produtos, name='listar_produtos')
+    path("admin/", admin.site.urls),
+
+    path("", views.home, name="home"),
+
+    path("produtos/", views.listar_produtos, name="listar_produtos"),
+
+    path("cadastro/", views.cadastro, name="cadastro"),
+
+    path("login/", views.entrar, name="login"),
+
+    path("logout/", views.sair, name="logout"),
+
+    path("carrinho/", views.ver_carrinho, name="ver_carrinho"),
+
+    path(
+        "carrinho/adicionar/<int:produto_id>/",
+        views.adicionar_carrinho,
+        name="adicionar_carrinho"
+    ),
+
+    path(
+        "carrinho/alterar/<int:produto_id>/",
+        views.alterar_carrinho,
+        name="alterar_carrinho"
+    ),
+
+    path(
+        "pedido/finalizar/",
+        views.finalizar_pedido,
+        name="finalizar_pedido"
+    ),
+
+    path("meus-pedidos/", views.meus_pedidos, name="meus_pedidos"),
 ]
 
-urlpatterns +=static(settings.STATIC_URL, document_root=settings.STATIC_ROOT)
-urlpatterns +=static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
+
+if settings.DEBUG:
+    urlpatterns += static(
+        settings.MEDIA_URL,
+        document_root=settings.MEDIA_ROOT
+    )

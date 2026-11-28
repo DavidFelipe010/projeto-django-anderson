@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Cadastro | Meu Restaurante{% endblock %}
+{% block content %}
+<section class="formulario-pagina">
+    <div class="formulario-card">
+        <span class="etiqueta escura">Crie sua conta</span>
+        <h1>Cadastro</h1>
+        <form method="post">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <button class="btn btn-cheio" type="submit">Criar conta</button>
+        </form>
+        <p class="ajuda-form">Já tem uma conta? <a href="{% url 'login' %}">Faça login</a></p>
+    </div>
+</section>
+{% endblock %}

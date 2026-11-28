@@ -1,47 +1,32 @@
+{% extends "base.html" %}
+{% block title %}Início | Meu Restaurante{% endblock %}
+{% block content %}
+<section class="hero">
+    <span class="etiqueta">Sabor feito com carinho</span>
+    <h1>Bem-vindo ao nosso restaurante!</h1>
+    <p>Os melhores sabores esperando por você. Escolha seus pratos favoritos e faça seu pedido sem sair de casa.</p>
+    <a href="{% url 'listar_produtos' %}" class="btn">Ver cardápio</a>
+</section>
 
-<!DOCTYPE html>
-<html lang="pt-br">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Restaurante - Início</title>
-</head>
-
-<body>
-
-    <header>
-        <h1>Meu Restaurante</h1>
-
-        <nav>
-            <a href="home.html">Início</a>
-            <a href="produtos.html">Cardápio</a>
-            <a href="/login/">Login</a>
-        </nav>
-    </header>
-
-    <main>
-
-        <section>
-            <h2>Bem-vindo ao nosso restaurante!</h2>
-
-            <p>
-                Os melhores sabores esperando por você.
-            </p>
-
-            <a href="/produtos/">Ver cardápio</a>
-        </section>
-
-        <section>
+<section class="secao container">
+    <div class="cabecalho-secao">
+        <div>
+            <span class="etiqueta escura">Feitos para você</span>
             <h2>Nossos destaques</h2>
-
-            <p>Confira nossos produtos!</p>
-        </section>
-
-    </main>
-
-    <footer>
-        <p>Meu Restaurante - Todos os direitos reservados.</p>
-    </footer>
-
-</body>
-</html>
+        </div>
+        <a class="link-destaque" href="{% url 'listar_produtos' %}">Ver tudo →</a>
+    </div>
+    <div class="grade">
+        {% for produto in destaques %}
+        <article class="produto-card">
+            <div class="produto-icone">🍽️</div>
+            <span class="categoria">{{ produto.categoria.nome }}</span>
+            <h3>{{ produto.nome }}</h3>
+            <p class="preco">R$ {{ produto.preco|floatformat:2 }}</p>
+        </article>
+        {% empty %}
+        <p class="vazio">Ainda não há produtos cadastrados. Adicione produtos pelo painel administrativo.</p>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}

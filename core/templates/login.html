@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Entrar | Meu Restaurante{% endblock %}
+{% block content %}
+<section class="formulario-pagina">
+    <div class="formulario-card">
+        <span class="etiqueta escura">Que bom ter você aqui</span>
+        <h1>Entrar na conta</h1>
+        <form method="post">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <button class="btn btn-cheio" type="submit">Entrar</button>
+        </form>
+        <p class="ajuda-form">Ainda não tem conta? <a href="{% url 'cadastro' %}">Cadastre-se</a></p>
+    </div>
+</section>
+{% endblock %}

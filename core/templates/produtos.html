@@ -1,23 +1,106 @@
-<!DOCTYPE html>
-<html lang="pt-br">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Produtos</title>
-</head>
-<body>
-    <h1>Cardápio</h1>
+{% extends "base.html" %}
 
-{% for produto in produtos %}
+{% block title %}Cardápio | Meu Restaurante{% endblock %}
 
-    <h2>{{ produto.nome }}</h2>
-    <p>Preço: R$ {{ produto.preco }}</p>
-    <p>Estoque: {{ produto.estoque }}</p>
+{% block content %}
 
-{% empty %}
+<section class="pagina container">
 
-    <p>Nenhum produto cadastrado.</p>
+    <span class="etiqueta escura">Escolha seus favoritos</span>
 
-{% endfor %}
-</body>
-</html>
+    <h1 class="titulo-pagina">Nosso cardápio</h1>
+
+    <p class="subtitulo">
+        Confira as opções disponíveis e adicione ao seu carrinho.
+    </p>
+
+
+    <div class="filtros">
+
+        <a
+            class="{% if not categoria_selecionada %}ativo{% endif %}"
+            href="{% url 'listar_produtos' %}"
+        >
+            Todos
+        </a>
+
+        {% for categoria in categorias %}
+
+            <a
+                class="{% if categoria_selecionada == categoria.id|stringformat:'s' %}ativo{% endif %}"
+                href="?categoria={{ categoria.id }}"
+            >
+                {{ categoria.nome }}
+            </a>
+
+        {% endfor %}
+
+    </div>
+
+
+    <div class="grade">
+
+        {% for produto in produtos %}
+
+            <article class="produto-card">
+
+                {% if produto.imagem %}
+
+                    <img
+                        src="{{ produto.imagem.url }}"
+                        alt="{{ produto.nome }}"
+                        class="produto-imagem"
+                    >
+
+                {% else %}
+
+                    <div class="sem-imagem">
+                        Sem imagem disponível
+                    </div>
+
+                {% endif %}
+
+
+                <span class="categoria">
+                    {{ produto.categoria.nome }}
+                </span>
+
+                <h2>{{ produto.nome }}</h2>
+
+                <p class="preco">
+                    R$ {{ produto.preco|floatformat:2 }}
+                </p>
+
+                <p class="estoque">
+                    {{ produto.estoque }} unidade(s) disponível(is)
+                </p>
+
+
+                <form
+                    method="post"
+                    action="{% url 'adicionar_carrinho' produto.id %}"
+                >
+
+                    {% csrf_token %}
+
+                    <button class="btn btn-cheio" type="submit">
+                        Adicionar ao carrinho
+                    </button>
+
+                </form>
+
+            </article>
+
+        {% empty %}
+
+            <p class="vazio">
+                Nenhum produto disponível nesta categoria.
+            </p>
+
+        {% endfor %}
+
+    </div>
+
+</section>
+
+{% endblock %}
